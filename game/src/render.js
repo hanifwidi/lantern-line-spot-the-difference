@@ -46,7 +46,7 @@ export const LAYOUT = {
   pauseMenu: { x: 470, y: 426, w: 260, h: 48 },
   victoryAgain: { x: 400, y: 636, w: 190, h: 52 },
   victoryMenu: { x: 610, y: 636, w: 190, h: 52 },
-  routeRibbon: SCENES.map((s,i)=>({index:i,x:360+i*62,y:88,w:54,h:14})),
+  routeRibbon: SCENES.map((s,i)=>({index:i,x:352+i*62,y:84,w:56,h:18})),
 };
 
 const panelCache = new Map();
@@ -111,8 +111,9 @@ function drawHud(ctx, game, now) {
   const total = diffs(game).length;
 
   // Left: title, campaign size, score and streak.
-  text(ctx, "LANTERN LINE", 16, 30, { size: 25, colour: GOLD });
-  text(ctx, "8 SCENES · 72 DIFFERENCES", 16, 60, { size: 19, colour: INK });
+  text(ctx, "LANTERN LINE", 16, 28, { size: 29, colour: GOLD });
+  rrect(ctx, 14, 44, 292, 28, 14, "#b2592e");
+  text(ctx, "★ 72 DIFFERENCES · 8 STATIONS OPEN", 160, 59, { size: 16, colour: "#fff8e6", align: "center" });
   text(ctx, `SCORE ${game.score.toLocaleString("en-US")}`, 16, 84, { size: 16, colour: "#c9d2ff" });
   if (game.streak >= 2) {
     const pulse = 1 + Math.sin(now / 160) * 0.08;
@@ -157,7 +158,7 @@ function drawRouteRibbon(ctx, game) {
     const active = stop.index === game.sceneIndex;
     const done = !!game.cleared[stop.index];
     rrect(ctx, stop.x, stop.y, stop.w, stop.h, 7, active ? "#b2592e" : done ? "#1d5c46" : "rgba(246,234,210,0.16)");
-    text(ctx, `${stop.index+1}${done?"✓":""}`, stop.x+stop.w/2, stop.y+8, {size:11, colour: active?"#fff8e6":INK, align:"center"});
+    text(ctx, `${stop.index+1}${done?"✓":""}`, stop.x+stop.w/2, stop.y+10, {size:13, colour: active?"#fff8e6":INK, align:"center"});
   }
 }
 function drawAnchorGuide(ctx, game, now) {
@@ -228,10 +229,26 @@ function drawPanels(ctx, game, now) {
   drawCursor(ctx, game, now);
   if (game.lensOn && game.screen === SCREEN.PLAY) drawTwinLens(ctx, game, variants, now);
   drawAnchorGuide(ctx, game, now);
+  drawPayoffBanner(ctx, game, now);
   // Hint arrows and labels draw last so the lens never swallows them.
   drawHintOverlay(ctx, game, now);
 }
 
+function drawPayoffBanner(ctx, game, now) {
+  if (!game.lastFind || game.screen !== SCREEN.PLAY) return;
+  const age = now - game.lastFind.at;
+  if (age < 0 || age > 1900) return;
+  const label = game.found.size <= 1 ? "ANCHOR FOUND!" : game.streak >= 3 ? `STREAK ×${game.streak} — ON FIRE!` : "STAMPED!";
+  const pop = 1 + Math.sin(Math.min(age / 1900, 1) * Math.PI) * 0.06;
+  ctx.save(); ctx.translate(W / 2, 132); ctx.scale(pop, pop);
+  ctx.globalAlpha = age > 1500 ? 1 - (age - 1500) / 400 : 1;
+  rrect(ctx, -190, -24, 380, 48, 24, "rgba(178,89,46,0.95)");
+  ctx.strokeStyle = GOLD; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.roundRect(-190, -24, 380, 48, 24); ctx.stroke();
+  text(ctx, `${label}  +${game.lastFind.points}`, 0, 1, { size: 27, colour: "#fff8e6", align: "center" });
+  for (let i = 0; i < 10; i++) drawStar(ctx, -220 + i * 49, -34 + (i % 2) * 68, 8, 3.5, GOLD, 4);
+  ctx.restore();
+}
 function drawMarkers(ctx, game, now) {
   const list = diffs(game);
   for (const panel of PANELS) {

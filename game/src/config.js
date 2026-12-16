@@ -66,7 +66,7 @@ export const HINT_STEPS = [
 
 // The magnifier lens: 2.2x zoom, 92px radius, follows the mouse over either
 // picture and shows the same spot of that picture enlarged inside a brass rim.
-export const LENS = { zoom: 2.2, radius: 92 };
+export const LENS = { zoom: 2.2, radius: 104 };
 
 // Flicker compare: while held (or toggled), panel B alternates between the
 // two printings about four times a second so every difference visibly pops.

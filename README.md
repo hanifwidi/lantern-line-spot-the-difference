@@ -1,4 +1,4 @@
-# LANTERN LINE — Spot 72 Differences Across 8 Night-Market Scenes | Twin Loupe Shutter, Firefly Hints & Unlocked Route Ribbon
+# LANTERN LINE — 72 Differences, 8 Stations Open | Instant-Play Twin Loupe, Shutter Pulse, Firefly Hints & Streak Payoff
 
 ![make.fun competition](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)
 ![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/hanifwidi/lantern-line-spot-the-difference/rank.svg)
@@ -66,8 +66,8 @@ Then open the page in a desktop browser and press START — SCENE 1.
   difference records, prop primitives, the eight landmark painters, game
   state and rules, renderer with HUD/twin lens/flicker/hints, input,
   synthesized audio, screenshot staging, content validation).
-- `screenshots/` — 4 real renders of the game: cover (4/9 found, 5 LEFT,
-  twin lens open), hint (FOCUS arrows + lens), pressure (0:09, flicker ON,
+- `screenshots/` — 4 real renders of the game: cover (4/9 found, 5 LEFT, streak payoff banner,
+  twin shutter loupe open, route ribbon), hint (FOCUS arrows + lens), pressure (0:09, flicker ON,
   2 LEFT), victory (8 sealed paintings, 72/72).
 - `main.ts` — hands the entry in: copies `game/` and `screenshots/` to
   `/output` and writes the dossier with `vendor/makefun-game.ts`.

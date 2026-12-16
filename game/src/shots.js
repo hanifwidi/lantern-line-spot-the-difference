@@ -64,7 +64,8 @@ export function stageShot(game, name, now = performance.now()) {
     game.mouse.x = 606 + 215;
     game.mouse.y = 104 + 355;
     game.toast = null;
-    game.lastFind = { index: 6, at: now - 900, points: 160 };
+    game.lastFind = { index: 6, at: now - 700, points: 160 };
+    game.flicker = true;
     return true;
   }
 
