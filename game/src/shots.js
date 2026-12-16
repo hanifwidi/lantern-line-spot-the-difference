@@ -103,8 +103,8 @@ export function stageShot(game, name, now = performance.now()) {
     stampIndexes(game, [0, 1, 2, 3, 4, 5, 6], now - 6000);
     game.timeLeft = 9;
     game.flicker = true;
-    game.lensOn = false;
-    game.mouse.panel = -1;
+    game.lensOn = true;
+    game.mouse.panel = 1; game.mouse.sx = 330; game.mouse.sy = 300; game.mouse.x = 606+330; game.mouse.y = 104+300;
     game.cursor.visible = true;
     game.cursor.panel = 1;
     game.cursor.x = 330;

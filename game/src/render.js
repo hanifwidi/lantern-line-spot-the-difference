@@ -46,6 +46,7 @@ export const LAYOUT = {
   pauseMenu: { x: 470, y: 426, w: 260, h: 48 },
   victoryAgain: { x: 400, y: 636, w: 190, h: 52 },
   victoryMenu: { x: 610, y: 636, w: 190, h: 52 },
+  routeRibbon: SCENES.map((s,i)=>({index:i,x:360+i*62,y:88,w:54,h:14})),
 };
 
 const panelCache = new Map();
@@ -149,6 +150,28 @@ function drawHud(ctx, game, now) {
   }
   text(ctx, `${mode(game).name} · ${game.totalFound}/${TOTAL_DIFFS} TOTAL`, W - 16, 86,
        { size: 15, colour: "#c9d2ff", align: "right" });
+  drawRouteRibbon(ctx, game);
+}
+function drawRouteRibbon(ctx, game) {
+  for (const stop of LAYOUT.routeRibbon) {
+    const active = stop.index === game.sceneIndex;
+    const done = !!game.cleared[stop.index];
+    rrect(ctx, stop.x, stop.y, stop.w, stop.h, 7, active ? "#b2592e" : done ? "#1d5c46" : "rgba(246,234,210,0.16)");
+    text(ctx, `${stop.index+1}${done?"✓":""}`, stop.x+stop.w/2, stop.y+8, {size:11, colour: active?"#fff8e6":INK, align:"center"});
+  }
+}
+function drawAnchorGuide(ctx, game, now) {
+  if (game.screen !== SCREEN.PLAY || game.found.size >= 2) return;
+  const list = diffs(game).filter(d=>!game.found.has(d.index)).sort((a,b)=>b.r-a.r);
+  const target = list[0]; if (!target) return;
+  const pulse = 1 + Math.sin(now/220)*0.12;
+  for (const panel of PANELS) {
+    const x=panel.x+target.x, y=panel.y+target.y;
+    ctx.beginPath(); ctx.arc(x,y,(target.r+16)*pulse,0,Math.PI*2);
+    ctx.strokeStyle="#7bf1a8"; ctx.lineWidth=4; ctx.setLineDash([8,6]); ctx.stroke(); ctx.setLineDash([]);
+    rrect(ctx, x-58, y-target.r-42, 116, 26, 8, "rgba(11,16,38,0.88)");
+    text(ctx, game.found.size===0?"START HERE":"ONE MORE", x, y-target.r-28, {size:14, colour:"#7bf1a8", align:"center"});
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -162,8 +185,8 @@ function flickerShowsA(game, now) {
 
 function drawPanels(ctx, game, now) {
   const s = scene(game);
-  const showAinB = flickerShowsA(game, now);
-  const variants = ["A", showAinB ? "A" : "B"];
+  const showAinB = false; // shutter pulse lives inside the loupe only
+  const variants = ["A", "B"];
   const masked = game.screen === SCREEN.PAUSED;
 
   PANELS.forEach((panel, i) => {
@@ -193,7 +216,7 @@ function drawPanels(ctx, game, now) {
       ctx.roundRect(panel.x - 2, panel.y - 2, panel.w + 4, panel.h + 4, 9);
       ctx.stroke();
       rrect(ctx, panel.x + panel.w - 196, panel.y + 10, 186, 28, 7, "rgba(11,16,38,0.78)");
-      text(ctx, "FLICKER A ↔ B", panel.x + panel.w - 103, panel.y + 25,
+      text(ctx, "SHUTTER IN LOUPE", panel.x + panel.w - 103, panel.y + 25,
            { size: 16, colour: CYAN, align: "center" });
     }
   });
@@ -203,7 +226,8 @@ function drawPanels(ctx, game, now) {
   drawMissMark(ctx, game, now);
   drawFloaters(ctx, game, now);
   drawCursor(ctx, game, now);
-  if (game.lensOn && game.screen === SCREEN.PLAY) drawTwinLens(ctx, game, variants);
+  if (game.lensOn && game.screen === SCREEN.PLAY) drawTwinLens(ctx, game, variants, now);
+  drawAnchorGuide(ctx, game, now);
   // Hint arrows and labels draw last so the lens never swallows them.
   drawHintOverlay(ctx, game, now);
 }
@@ -287,8 +311,9 @@ function drawHintOverlay(ctx, game, now) {
         ctx.stroke();
       }
       rrect(ctx, qx + qw / 2 - 74, qy + 10, 148, 27, 7, "rgba(11,16,38,0.78)");
-      text(ctx, "HINT 1/3 · QUADRANT", qx + qw / 2, qy + 24, { size: 14, colour: AMBER, align: "center" });
+      text(ctx, "FIREFLY 1/3 · WHISPER", qx + qw / 2, qy + 24, { size: 14, colour: AMBER, align: "center" });
     } else if (game.hintStep === 2) {
+      for (let f=0; f<14; f++){ const a=f/14*Math.PI*2+now/600; const rr=52+Math.sin(now/300+f)*16; circle(ctx, x+Math.cos(a)*rr, y+Math.sin(a)*rr*0.72, 3.4, "#ffe66d"); }
       // Four amber arrows closing in from the diagonals.
       const dist = 112 + Math.sin(now / 220) * 7;
       for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
@@ -301,7 +326,7 @@ function drawHintOverlay(ctx, game, now) {
         ], AMBER);
       }
       rrect(ctx, panel.x + PANEL_W / 2 - 66, panel.y + 10, 132, 27, 7, "rgba(11,16,38,0.78)");
-      text(ctx, "HINT 2/3 · FOCUS", panel.x + PANEL_W / 2, panel.y + 24, { size: 14, colour: AMBER, align: "center" });
+      text(ctx, "FIREFLY 2/3 · SWARM", panel.x + PANEL_W / 2, panel.y + 24, { size: 14, colour: AMBER, align: "center" });
     } else {
       // Reveal: a pulsing dashed ring on the exact spot.
       const r = diff.r + 8 + Math.sin(now / 180) * 5;
@@ -314,7 +339,7 @@ function drawHintOverlay(ctx, game, now) {
       ctx.stroke();
       ctx.setLineDash([]);
       rrect(ctx, panel.x + PANEL_W / 2 - 66, panel.y + 10, 132, 27, 7, "rgba(11,16,38,0.78)");
-      text(ctx, "HINT 3/3 · REVEAL", panel.x + PANEL_W / 2, panel.y + 24, { size: 14, colour: GOLD, align: "center" });
+      text(ctx, "FIREFLY 3/3 · PINPOINT", panel.x + PANEL_W / 2, panel.y + 24, { size: 14, colour: GOLD, align: "center" });
     }
   }
   ctx.restore();
@@ -376,7 +401,7 @@ function drawCursor(ctx, game, now) {
  * The synchronised twin lens: wherever the mouse (or keyboard cursor) is in
  * one picture, BOTH pictures show that spot at 2.2x inside a brass rim.
  */
-function drawTwinLens(ctx, game, variants) {
+function drawTwinLens(ctx, game, variants, now=0) {
   let sx, sy;
   if (game.mouse.panel >= 0) {
     sx = game.mouse.sx;
@@ -399,8 +424,9 @@ function drawTwinLens(ctx, game, variants) {
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.clip();
+    const lensVariant = game.flicker && flickerShowsA(game, now) ? (i===0?"B":"A") : variants[i];
     ctx.drawImage(
-      panelCanvas(s, variants[i]),
+      panelCanvas(s, lensVariant),
       clamp(sx, 0, PANEL_W) - srcR, clamp(sy, 0, PANEL_H) - srcR, srcR * 2, srcR * 2,
       cx - R, cy - R, R * 2, R * 2,
     );
@@ -430,7 +456,7 @@ function drawTwinLens(ctx, game, variants) {
     ctx.stroke();
     line(ctx, cx + R * 0.72, cy + R * 0.72, cx + R * 1.02, cy + R * 1.02, "#8a6a2b", 13);
     rrect(ctx, cx - 34, cy + R - 14, 68, 24, 7, "rgba(11,16,38,0.85)");
-    text(ctx, "LENS 2.2x", cx, cy + R - 1, { size: 13, colour: GOLD, align: "center" });
+    text(ctx, game.flicker ? "SHUTTER 2.2x" : "LENS 2.2x", cx, cy + R - 1, { size: 13, colour: GOLD, align: "center" });
     // Centre crosshair.
     line(ctx, cx - 12, cy, cx + 12, cy, "rgba(255,209,102,0.9)", 2);
     line(ctx, cx, cy - 12, cx, cy + 12, "rgba(255,209,102,0.9)", 2);
@@ -451,7 +477,7 @@ function drawButtons(ctx, game, now) {
       label = game.hintStep >= 3 ? "HINT 3/3" : `HINT ${game.hintStep}/3${cost ? ` −${cost}s` : ""}`;
       active = game.hintStep > 0 && now <= game.hintUntil;
     }
-    if (btn.id === "flicker") { label = game.flicker ? "FLICKER ON" : "FLICKER"; active = game.flicker; }
+    if (btn.id === "flicker") { label = game.flicker ? "SHUTTER ON" : "SHUTTER"; active = game.flicker; }
     if (btn.id === "lens") { label = game.lensOn ? "LENS 2.2x ON" : "LENS 2.2x"; active = game.lensOn; }
     if (btn.id === "sound") label = game.muted ? "SOUND OFF" : "SOUND ON";
     const hover = game.mouse.x >= btn.x && game.mouse.x <= btn.x + btn.w &&
@@ -465,7 +491,7 @@ function drawButtons(ctx, game, now) {
     text(ctx, label, btn.x + btn.w / 2, btn.y + 20, { size: 17, colour: active ? CYAN : INK, align: "center" });
     text(ctx, btn.key, btn.x + btn.w / 2, btn.y + 40, { size: 12, colour: "#8d99c9", align: "center" });
   }
-  text(ctx, "Click either picture · Arrows + Enter stamp · H hint · F flicker · L lens · P pause",
+  text(ctx, "Click either picture · Route ribbon jumps stations · H firefly · F shutter-in-loupe · L lens",
        W / 2, 694, { size: 14, colour: "#8d99c9", align: "center", weight: "normal" });
 }
 

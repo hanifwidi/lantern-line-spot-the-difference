@@ -20,7 +20,7 @@ export const PANELS = [PANEL_A, PANEL_B];
 // exact rectangles; render draws them. Order is left-to-right on screen.
 export const BUTTONS = [
   { id: "hint",    x: 14,   y: 622, w: 168, h: 52, label: "HINT",    key: "H" },
-  { id: "flicker", x: 194,  y: 622, w: 196, h: 52, label: "FLICKER", key: "F" },
+  { id: "flicker", x: 194,  y: 622, w: 196, h: 52, label: "SHUTTER", key: "F" },
   { id: "lens",    x: 402,  y: 622, w: 168, h: 52, label: "LENS 2.2x", key: "L" },
   { id: "pause",   x: 582,  y: 622, w: 140, h: 52, label: "PAUSE",   key: "P" },
   { id: "sound",   x: 734,  y: 622, w: 140, h: 52, label: "SOUND",   key: "M" },
@@ -59,9 +59,9 @@ export const SCORE = {
 //   step 2 FOCUS     four amber arrows close in on the target itself
 //   step 3 REVEAL    a pulsing ring sits on the exact spot for a few seconds
 export const HINT_STEPS = [
-  { id: "quadrant", name: "QUADRANT", seconds: 5 },
-  { id: "focus",    name: "FOCUS",    seconds: 8 },
-  { id: "reveal",   name: "REVEAL",   seconds: 12 },
+  { id: "quadrant", name: "FIREFLY 1", seconds: 5 },
+  { id: "focus",    name: "FIREFLY 2",    seconds: 8 },
+  { id: "reveal",   name: "FIREFLY 3",   seconds: 12 },
 ];
 
 // The magnifier lens: 2.2x zoom, 92px radius, follows the mouse over either
@@ -74,7 +74,7 @@ export const FLICKER_HZ = 4;
 
 // Click tolerance: a stamp counts when it lands within the difference's own
 // radius plus this much slack, so small props stay fair at thumbnail size.
-export const CLICK_SLACK = 14;
+export const CLICK_SLACK = 24;
 
 export const GAME_TITLE = "LANTERN LINE";
 export const GAME_TAGLINE = "Spot 72 differences across 8 night-market scenes";

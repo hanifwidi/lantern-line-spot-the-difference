@@ -55,6 +55,7 @@ export function createGame() {
     cursor: { panel: 0, x: 290, y: 250, visible: false },
     mouse: { x: -100, y: -100, panel: -1, sx: 0, sy: 0 },
     lastStampAt: -Infinity,
+    missTimes: [],
     lastTickSecond: -1,
     startedAt: 0,
   };
@@ -138,10 +139,12 @@ export function stamp(game, panel, x, y, now = performance.now()) {
     if (onFound) return { type: "already" };
     game.misses += 1;
     game.totalMisses += 1;
-    game.streak = 0;
-    if (isTimed(game)) game.timeLeft = Math.max(0, game.timeLeft - SCORE.missSeconds);
+    game.missTimes = [...(game.missTimes||[]).filter(t=>now-t<2500), now];
+    const spam = game.missTimes.length >= 3;
+    if (spam) game.streak = 0;
+    if (isTimed(game) && spam) game.timeLeft = Math.max(0, game.timeLeft - SCORE.missSeconds);
     game.lastMiss = { panel, x, y, at: now };
-    game.toast = { text: isTimed(game) ? `Miss — ${SCORE.missSeconds}s gone, streak broken` : "Miss — streak broken", until: now + 1600 };
+    game.toast = { text: spam ? "Spam guard — streak reset" : "Grace miss — streak kept, look again", until: now + 1600 };
     return { type: "miss" };
   }
 
@@ -207,7 +210,7 @@ export function buyHint(game, now = performance.now()) {
   game.totalHints += 1;
   game.streak = 0;
   game.hintUntil = now + 6000;
-  const names = ["", "QUADRANT — check the bracketed quarter", "FOCUS — follow the amber arrows", "REVEAL — stamp the pulsing ring"];
+  const names = ["", "FIREFLY 1/3 — whisper: check the glowing quarter", "FIREFLY 2/3 — follow the fireflies closing in", "FIREFLY 3/3 — stamp the pulsing ring"];
   game.toast = { text: cost > 0 ? `${names[game.hintStep]} (−${cost}s)` : names[game.hintStep], until: now + 2400 };
   return { type: "hint", step: game.hintStep, target: game.hintTarget, cost };
 }

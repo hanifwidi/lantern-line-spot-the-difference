@@ -130,6 +130,9 @@ export function handleClick(game, x, y, now = performance.now()) {
     return;
   }
 
+  for (const stop of LAYOUT.routeRibbon) {
+    if (inRect(x, y, stop)) { sfx.click(); jumpToScene(game, stop.index, now); return; }
+  }
   // Play: control strip first, then the pictures.
   for (const btn of BUTTONS) {
     if (inRect(x, y, btn)) {
@@ -150,7 +153,7 @@ export function pressButton(game, id, now = performance.now()) {
     }
     case "flicker":
       game.flicker = !game.flicker;
-      game.toast = { text: game.flicker ? "Flicker compare ON — panel B alternates A ↔ B" : "Flicker compare OFF", until: now + 1800 };
+      game.toast = { text: game.flicker ? "Shutter Pulse ON — loupe alternates A/B locally" : "Shutter Pulse OFF", until: now + 1800 };
       sfx.click();
       break;
     case "lens":

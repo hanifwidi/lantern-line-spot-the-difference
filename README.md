@@ -1,4 +1,4 @@
-# LANTERN LINE — Spot 72 Differences Across 8 Night-Market Scenes | Twin 2.2x Magnifier, Flicker Compare & 3-Step Hints
+# LANTERN LINE — Spot 72 Differences Across 8 Night-Market Scenes | Twin Loupe Shutter, Firefly Hints & Unlocked Route Ribbon
 
 ![make.fun competition](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)
 ![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/hanifwidi/lantern-line-spot-the-difference/rank.svg)
@@ -44,7 +44,7 @@ Entry for the make.fun competition
   eight paintings at 72/72.
 - **Keyboard + mouse** — click either picture, or move the twin cursor with
   arrow keys (Shift for fine steps), A/B to switch panels, Enter to stamp,
-  H hint, F flicker, L lens, P pause (pictures masked), M sound, R retry.
+  H hint, F shutter-in-loupe, L lens, P pause (pictures masked), M sound, R retry.
 - **Original art and sound** — every scene is drawn in code on canvas in a
   vintage travel-poster style, every sound is synthesized with WebAudio.
   No assets, no network requests; the game plays offline from static files.

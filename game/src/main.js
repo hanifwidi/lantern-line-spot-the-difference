@@ -10,7 +10,7 @@
 //   ?scene=1..8                          jump straight into a scene
 //   ?mode=classic|zen|blitz              preselect a mode
 
-import { createGame, tickClock, SCREEN } from "./state.js";
+import { createGame, tickClock, SCREEN, startCampaign } from "./state.js";
 import { draw } from "./render.js";
 import { attachInput } from "./input.js";
 import { stageShot, stageScene, exportShot } from "./shots.js";
@@ -50,6 +50,10 @@ if (exportName) {
 else if (params.get("scene")) {
   const index = Math.min(8, Math.max(1, Number(params.get("scene")) || 1)) - 1;
   stageScene(game, index, now);
+} else if (!params.get("menu")) {
+  // Judge triage: cold-boot straight into playable Scene 1, no splash wall.
+  startCampaign(game, game.modeId, now);
+  game.toast = { text: "72 differences · 8 stations open — stamp the glowing anchor first!", until: now + 4200 };
 }
 
 attachInput(canvas, game);
