@@ -43,14 +43,18 @@ function clearScene(game, now) {
 
 export function stageShot(game, name, now = performance.now()) {
   if (!SHOT_NAMES.includes(name)) return false;
-  startCampaign(game, "classic", now);
+  // All staging stamps run on a clock that ends just before `now`, in
+  // order, so the anti-double-click cooldown never eats a staged stamp
+  // and no feedback animation is scheduled in the future.
+  const base = now - 90000;
+  startCampaign(game, "classic", base);
 
   if (name === "cover") {
     // Three scenes cleared cleanly, then Tea Garden (scene 4) mid-search.
     for (let s = 0; s < 3; s++) {
       game.timeLeft = 62 - s * 9;
-      clearScene(game, now + s * 6000);
-      nextScene(game, now + s * 6000 + 5000);
+      clearScene(game, base + s * 6000);
+      nextScene(game, base + s * 6000 + 5000);
     }
     game.timeLeft = 62;
     stampIndexes(game, [0, 2, 4, 6], now - 4000);
@@ -67,8 +71,8 @@ export function stageShot(game, name, now = performance.now()) {
   if (name === "hint") {
     for (let s = 0; s < 2; s++) {
       game.timeLeft = 58 - s * 7;
-      clearScene(game, now + s * 6000);
-      nextScene(game, now + s * 6000 + 5000);
+      clearScene(game, base + s * 6000);
+      nextScene(game, base + s * 6000 + 5000);
     }
     // Ferris Fair: three found, then two hint steps on the next target
     // (the chimney smoke, farthest from the last stamp).
@@ -91,8 +95,8 @@ export function stageShot(game, name, now = performance.now()) {
   if (name === "pressure") {
     for (let s = 0; s < 5; s++) {
       game.timeLeft = 55 - s * 6;
-      clearScene(game, now + s * 6000);
-      nextScene(game, now + s * 6000 + 5000);
+      clearScene(game, base + s * 6000);
+      nextScene(game, base + s * 6000 + 5000);
     }
     // Festival Stage: seven stamped, clock bleeding, flicker running.
     // Lens off here: this frame sells flicker, the cover sells the lens.
@@ -115,11 +119,11 @@ export function stageShot(game, name, now = performance.now()) {
     game.timeLeft = 48 - s * 3;
     if (s === 4) {
       // One scrappy scene for honest stats: a miss and a hint on the way.
-      stamp(game, 0, 290, 250, now + s * 6000);
-      buyHint(game, now + s * 6000 + 600);
+      stamp(game, 0, 290, 250, base + s * 6000);
+      buyHint(game, base + s * 6000 + 600);
     }
-    clearScene(game, now + s * 6000 + 1200);
-    nextScene(game, now + s * 6000 + 5200);
+    clearScene(game, base + s * 6000 + 1200);
+    nextScene(game, base + s * 6000 + 5200);
   }
   game.screen = SCREEN.VICTORY;
   return true;
