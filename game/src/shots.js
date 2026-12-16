@@ -53,12 +53,12 @@ export function stageShot(game, name, now = performance.now()) {
       nextScene(game, now + s * 6000 + 5000);
     }
     game.timeLeft = 62;
-    stampIndexes(game, [0, 2, 4, 6], now + 20000);
+    stampIndexes(game, [0, 2, 4, 6], now - 4000);
     game.mouse.panel = 1;
-    game.mouse.sx = 290;
-    game.mouse.sy = 250;
-    game.mouse.x = 606 + 290;
-    game.mouse.y = 104 + 250;
+    game.mouse.sx = 215;
+    game.mouse.sy = 355;
+    game.mouse.x = 606 + 215;
+    game.mouse.y = 104 + 355;
     game.toast = null;
     game.lastFind = { index: 6, at: now - 900, points: 160 };
     return true;
@@ -70,11 +70,12 @@ export function stageShot(game, name, now = performance.now()) {
       clearScene(game, now + s * 6000);
       nextScene(game, now + s * 6000 + 5000);
     }
-    // Ferris Fair: three found, then two hint steps on the next target.
-    stampIndexes(game, [1, 4, 7], now + 14000);
+    // Ferris Fair: three found, then two hint steps on the next target
+    // (the chimney smoke, farthest from the last stamp).
+    stampIndexes(game, [0, 3, 6], now - 4000);
     game.timeLeft = 54;
-    buyHint(game, now + 17000);
-    buyHint(game, now + 17500);
+    buyHint(game, now - 1000);
+    buyHint(game, now - 500);
     game.hintUntil = now + 60000;
     const target = SCENES[game.sceneIndex].diffs[game.hintTarget];
     const pt = SLOTS[target.slot];
@@ -94,9 +95,11 @@ export function stageShot(game, name, now = performance.now()) {
       nextScene(game, now + s * 6000 + 5000);
     }
     // Festival Stage: seven stamped, clock bleeding, flicker running.
-    stampIndexes(game, [0, 1, 2, 3, 4, 5, 6], now + 32000);
+    // Lens off here: this frame sells flicker, the cover sells the lens.
+    stampIndexes(game, [0, 1, 2, 3, 4, 5, 6], now - 6000);
     game.timeLeft = 9;
     game.flicker = true;
+    game.lensOn = false;
     game.mouse.panel = -1;
     game.cursor.visible = true;
     game.cursor.panel = 1;

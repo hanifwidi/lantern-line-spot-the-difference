@@ -215,7 +215,7 @@ function drawMarkers(ctx, game, now) {
       const x = panel.x + diff.x;
       const y = panel.y + diff.y;
       const isNew = game.lastFind && game.lastFind.index === diff.index;
-      const age = isNew ? (now - game.lastFind.at) / 1000 : 1;
+      const age = isNew ? Math.max(0, (now - game.lastFind.at) / 1000) : 1;
       const grow = easeOut(age / 0.35);
       const r = (diff.r * 0.92) * (0.6 + 0.4 * grow);
       // Thin double ring, transparent centre: progress without hiding art.
@@ -299,8 +299,8 @@ function drawHintOverlay(ctx, game, now) {
           [ax - sx * 13, ay],
         ], AMBER);
       }
-      rrect(ctx, x - 66, y - 104, 132, 27, 7, "rgba(11,16,38,0.78)");
-      text(ctx, "HINT 2/3 · FOCUS", x, y - 90, { size: 14, colour: AMBER, align: "center" });
+      rrect(ctx, panel.x + PANEL_W / 2 - 66, panel.y + 10, 132, 27, 7, "rgba(11,16,38,0.78)");
+      text(ctx, "HINT 2/3 · FOCUS", panel.x + PANEL_W / 2, panel.y + 24, { size: 14, colour: AMBER, align: "center" });
     } else {
       // Reveal: a pulsing dashed ring on the exact spot.
       const r = diff.r + 8 + Math.sin(now / 180) * 5;
@@ -312,8 +312,8 @@ function drawHintOverlay(ctx, game, now) {
       ctx.lineWidth = 4;
       ctx.stroke();
       ctx.setLineDash([]);
-      rrect(ctx, x - 66, y - diff.r - 52, 132, 27, 7, "rgba(11,16,38,0.78)");
-      text(ctx, "HINT 3/3 · REVEAL", x, y - diff.r - 38, { size: 14, colour: GOLD, align: "center" });
+      rrect(ctx, panel.x + PANEL_W / 2 - 66, panel.y + 10, 132, 27, 7, "rgba(11,16,38,0.78)");
+      text(ctx, "HINT 3/3 · REVEAL", panel.x + PANEL_W / 2, panel.y + 24, { size: 14, colour: GOLD, align: "center" });
     }
   }
   ctx.restore();
@@ -390,8 +390,10 @@ function drawTwinLens(ctx, game, variants) {
   const R = LENS.radius;
   const srcR = R / LENS.zoom;
   PANELS.forEach((panel, i) => {
-    const cx = panel.x + clamp(sx, 0, PANEL_W);
-    const cy = panel.y + clamp(sy, 0, PANEL_H);
+    // Keep the lens mostly inside its picture even at the edges; the
+    // enlarged content stays centred on the inspected spot regardless.
+    const cx = panel.x + clamp(sx, 58, PANEL_W - 58);
+    const cy = panel.y + clamp(sy, 58, PANEL_H - 58);
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -625,8 +627,8 @@ function drawVictory(ctx, game, now) {
   const stats = [
     `GRADE ${campaignGrade(game)}`,
     `BEST STREAK ${game.bestStreak}`,
-    `${game.totalMisses} MISSES`,
-    `${game.totalHints} HINTS`,
+    `${game.totalMisses} ${game.totalMisses === 1 ? "MISS" : "MISSES"}`,
+    `${game.totalHints} ${game.totalHints === 1 ? "HINT" : "HINTS"}`,
     `${mode(game).name} MODE`,
   ];
   text(ctx, stats.join("   ·   "), W / 2, 248, { size: 18, colour: "#c9d2ff", align: "center" });
