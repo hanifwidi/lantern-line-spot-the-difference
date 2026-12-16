@@ -7,8 +7,8 @@
 // render.js cannot tell a staged frame from a played one. The four frames
 // each sell a different part of the game at thumbnail size:
 //
-//   cover    Tea Garden mid-search: 4/9 found, 5 LEFT, streak burning,
-//            twin lens open, "8 SCENES · 72 DIFFERENCES" in the header.
+//   cover    Aurora Rooftops mid-search: 4/9 found, 5 LEFT, streak payoff,
+//            twin shutter loupe on the mint-vs-pink awning difference.
 //   hint     Ferris Fair with a FOCUS hint: amber arrows in both pictures
 //            plus the synchronised 2.2x lens on the target.
 //   pressure Festival Stage at 0:09: red clock, flicker compare ON with
@@ -54,10 +54,10 @@ export function stageShot(game, name, now = performance.now()) {
     game.timeLeft = 62;
     stampIndexes(game, [0, 2, 4, 6], now - 4000);
     game.mouse.panel = 1;
-    game.mouse.sx = 466;
-    game.mouse.sy = 384;
-    game.mouse.x = 606 + 466;
-    game.mouse.y = 104 + 384;
+    game.mouse.sx = 150;
+    game.mouse.sy = 300;
+    game.mouse.x = 606 + 150;
+    game.mouse.y = 104 + 300;
     game.toast = null;
     game.lastFind = { index: 6, at: now - 700, points: 160 };
     game.flicker = true;
@@ -100,11 +100,11 @@ export function stageShot(game, name, now = performance.now()) {
     game.timeLeft = 9;
     game.flicker = true;
     game.lensOn = true;
-    game.mouse.panel = 1; game.mouse.sx = 330; game.mouse.sy = 300; game.mouse.x = 606+330; game.mouse.y = 104+300;
+    game.mouse.panel = 1; game.mouse.sx = 500; game.mouse.sy = 330; game.mouse.x = 606+500; game.mouse.y = 104+330;
     game.cursor.visible = true;
     game.cursor.panel = 1;
-    game.cursor.x = 330;
-    game.cursor.y = 300;
+    game.cursor.x = 500;
+    game.cursor.y = 330;
     game.toast = null;
     game.lastFind = { index: 6, at: now - 900, points: 220 };
     return true;
