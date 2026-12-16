@@ -74,7 +74,7 @@ export const FLICKER_HZ = 4;
 
 // Click tolerance: a stamp counts when it lands within the difference's own
 // radius plus this much slack, so small props stay fair at thumbnail size.
-export const CLICK_SLACK = 24;
+export const CLICK_SLACK = 28; // Opus curation: generous, shape-fair stamp tolerance
 
 export const GAME_TITLE = "LANTERN LINE";
 export const GAME_TAGLINE = "Spot 72 differences across 8 night-market scenes";

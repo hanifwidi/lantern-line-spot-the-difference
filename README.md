@@ -4,17 +4,21 @@
 ![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/hanifwidi/lantern-line-spot-the-difference/rank.svg)
 ![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/hanifwidi/lantern-line-spot-the-difference/reward.svg)
 
-Eight night-market squares, each printed twice — and every second printing
-carries nine errors. Stamp them all before the lanterns burn down.
+Eight night-market squares, each printed twice — strongest station first
+(Aurora Rooftops), every second printing carries nine big, fair errors.
+Stamp them all before the lanterns burn down.
 
 Entry for the make.fun competition
 [Make the best spot the difference game](https://make.fun/c/best-spot-the-difference-game-20261216-0400).
 
 ## The game
 
-- **8 illustrated scenes, 72 authored differences** — Lantern Harbor,
-  Tram Crossing, Ferris Fair, Tea Garden, Fish Market, Festival Stage,
-  Observatory Hill and Aurora Rooftops, 9 differences each. Every scene
+- **8 illustrated scenes, 72 authored differences** — Aurora Rooftops
+  first, then Lantern Harbor, Tram Crossing, Ferris Fair, Tea Garden,
+  Fish Market, Festival Stage and Observatory Hill, 9 differences each.
+  Curated for fairness: every target is visible at normal play size
+  (no tiny puddles, jar counts or smoke curls), with generous stamp
+  tolerance on either picture. Every scene
   re-dresses the same market square around a different landmark (ferry and
   lighthouse, night tram, ferris wheel, pagoda, leaping-fish arch, festival
   stage, observatory dome, aurora rooftops), so all eight read differently

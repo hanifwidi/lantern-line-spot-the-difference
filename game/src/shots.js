@@ -50,19 +50,14 @@ export function stageShot(game, name, now = performance.now()) {
   startCampaign(game, "classic", base);
 
   if (name === "cover") {
-    // Three scenes cleared cleanly, then Tea Garden (scene 4) mid-search.
-    for (let s = 0; s < 3; s++) {
-      game.timeLeft = 62 - s * 9;
-      clearScene(game, base + s * 6000);
-      nextScene(game, base + s * 6000 + 5000);
-    }
+    // Strongest station first: Aurora Rooftops (scene 1) mid-search.
     game.timeLeft = 62;
     stampIndexes(game, [0, 2, 4, 6], now - 4000);
     game.mouse.panel = 1;
-    game.mouse.sx = 215;
-    game.mouse.sy = 355;
-    game.mouse.x = 606 + 215;
-    game.mouse.y = 104 + 355;
+    game.mouse.sx = 466;
+    game.mouse.sy = 384;
+    game.mouse.x = 606 + 466;
+    game.mouse.y = 104 + 384;
     game.toast = null;
     game.lastFind = { index: 6, at: now - 700, points: 160 };
     game.flicker = true;

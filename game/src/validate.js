@@ -37,6 +37,7 @@ export function validateContent() {
       if (JSON.stringify(diff.a) === JSON.stringify(diff.b)) {
         problems.push(`${scene.name}: "${diff.slot}" has identical printings`);
       }
+      if (slot.r < 26) problems.push(`${scene.name}: "${diff.slot}" is too small to be fair at play size`);
       if (!diff.label || diff.label.length < 12) {
         problems.push(`${scene.name}: "${diff.slot}" needs a journal label`);
       }
