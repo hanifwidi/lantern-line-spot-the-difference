@@ -1,0 +1,39 @@
+/* LANTERN LINE page shell: the game itself is one 1200x720 canvas, scaled
+   to fit the window while keeping its aspect ratio. No web fonts, no images,
+   no network requests — everything is drawn in code. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #0b1026 radial-gradient(1200px 700px at 50% 30%, #1b2450 0%, #0b1026 70%);
+  font-family: Georgia, "Times New Roman", serif;
+}
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+}
+#game {
+  width: min(1200px, 98vw, calc((100vh - 40px) * 1200 / 720));
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 3px #2c3566, 0 0 44px rgba(255, 176, 66, 0.18);
+  outline: none;
+  cursor: crosshair;
+  background: #101736;
+}
+#game:focus-visible {
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 3px #ffb042, 0 0 44px rgba(255, 176, 66, 0.35);
+}
+#fallback {
+  color: #c9d2ff;
+  font-size: 14px;
+  margin: 0;
+  text-align: center;
+  max-width: 900px;
+}
