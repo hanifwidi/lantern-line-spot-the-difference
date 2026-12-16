@@ -132,10 +132,10 @@ export function stageShot(game, name, now = performance.now()) {
  */
 export function exportShot(canvas, drawFrame, name) {
   const filenames = {
-    cover: "1-cover.jpg",
-    hint: "2-hint.jpg",
-    pressure: "3-pressure.jpg",
-    victory: "4-victory.jpg",
+    cover: "1-cover-v2.jpg",
+    hint: "2-hint-v2.jpg",
+    pressure: "3-pressure-v2.jpg",
+    victory: "4-victory-v2.jpg",
   };
   drawFrame();
   canvas.toBlob((blob) => {
