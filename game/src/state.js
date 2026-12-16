@@ -54,7 +54,7 @@ export function createGame() {
     floaters: [],        // {x, y, text, at, colour}
     cursor: { panel: 0, x: 290, y: 250, visible: false },
     mouse: { x: -100, y: -100, panel: -1, sx: 0, sy: 0 },
-    lastStampAt: 0,
+    lastStampAt: -Infinity,
     lastTickSecond: -1,
     startedAt: 0,
   };

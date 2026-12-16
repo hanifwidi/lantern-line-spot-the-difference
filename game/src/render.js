@@ -199,12 +199,13 @@ function drawPanels(ctx, game, now) {
   });
   if (masked) return;
 
-  drawHintOverlay(ctx, game, now);
   drawMarkers(ctx, game, now);
   drawMissMark(ctx, game, now);
   drawFloaters(ctx, game, now);
   drawCursor(ctx, game, now);
   if (game.lensOn && game.screen === SCREEN.PLAY) drawTwinLens(ctx, game, variants);
+  // Hint arrows and labels draw last so the lens never swallows them.
+  drawHintOverlay(ctx, game, now);
 }
 
 function drawMarkers(ctx, game, now) {
@@ -289,7 +290,7 @@ function drawHintOverlay(ctx, game, now) {
       text(ctx, "HINT 1/3 · QUADRANT", qx + qw / 2, qy + 24, { size: 14, colour: AMBER, align: "center" });
     } else if (game.hintStep === 2) {
       // Four amber arrows closing in from the diagonals.
-      const dist = 74 + Math.sin(now / 220) * 7;
+      const dist = 112 + Math.sin(now / 220) * 7;
       for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
         const ax = x + sx * dist * 0.78;
         const ay = y + sy * dist * 0.78;
@@ -392,8 +393,8 @@ function drawTwinLens(ctx, game, variants) {
   PANELS.forEach((panel, i) => {
     // Keep the lens mostly inside its picture even at the edges; the
     // enlarged content stays centred on the inspected spot regardless.
-    const cx = panel.x + clamp(sx, 58, PANEL_W - 58);
-    const cy = panel.y + clamp(sy, 58, PANEL_H - 58);
+    const cx = panel.x + clamp(sx, 84, PANEL_W - 84);
+    const cy = panel.y + clamp(sy, 84, PANEL_H - 84);
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
